@@ -5,8 +5,20 @@
   let events = [];
   let loadToken = 0;
   let selectedVisitor = '';
+  const ANALYTICS_CACHE_KEY = 'fieldnoteAnalyticsEvents';
+  const PRODUCT_CLICK_CACHE_KEY = 'fieldnoteProductClickTotals';
   window.fieldnoteProductClickCounts = window.fieldnoteProductClickCounts || {};
   window.fieldnoteProductClickCountsByName = window.fieldnoteProductClickCountsByName || {};
+  try {
+    const cachedCounts = JSON.parse(localStorage.getItem(PRODUCT_CLICK_CACHE_KEY) || 'null');
+    if (cachedCounts && typeof cachedCounts === 'object') {
+      window.fieldnoteProductClickCounts = cachedCounts.byId || window.fieldnoteProductClickCounts;
+      window.fieldnoteProductClickCountsByName = cachedCounts.byName || window.fieldnoteProductClickCountsByName;
+    }
+  } catch (_) {}
+  function cacheProductClickCounts() {
+    try { localStorage.setItem(PRODUCT_CLICK_CACHE_KEY, JSON.stringify({ byId: window.fieldnoteProductClickCounts, byName: window.fieldnoteProductClickCountsByName })); } catch (_) {}
+  }
   const todayString = () => { const now = new Date(); return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`; };
   const localDate = value => { const [year, month, day] = value.split('-').map(Number); return new Date(year, month - 1, day); };
   const shiftDate = (date, days) => { const next = new Date(date); next.setDate(next.getDate() + days); return next; };
@@ -96,6 +108,7 @@
       if (!response.ok || result.error) throw new Error(result.error || 'Analytics request failed');
       window.fieldnoteProductClickCounts = result.counts || {};
       window.fieldnoteProductClickCountsByName = result.legacyCounts || {};
+      cacheProductClickCounts();
       updateProductClickBadges();
     } catch (error) {
       try {
@@ -114,6 +127,7 @@
         });
         window.fieldnoteProductClickCounts = counts;
         window.fieldnoteProductClickCountsByName = legacyCounts;
+        cacheProductClickCounts();
         updateProductClickBadges();
       } catch (fallbackError) {
         console.error('Unable to load product click totals:', error, fallbackError);
@@ -175,6 +189,15 @@
     if (bounds?.invalid) { $('#analyticsStatus').textContent = t('invalidDateRange'); return; }
     if (!bounds) { $('#analyticsStatus').textContent = t('selectPeriodDates'); return; }
     const token = ++loadToken;
+    const rangeKey = `${bounds.from}|${bounds.to}`;
+    let cachedRange = null;
+    try { cachedRange = JSON.parse(localStorage.getItem(ANALYTICS_CACHE_KEY) || 'null'); } catch (_) {}
+    const hasCachedRange = cachedRange?.rangeKey === rangeKey && Array.isArray(cachedRange.events);
+    if (hasCachedRange) {
+      events = cachedRange.events;
+      renderVisitors();
+      $('#analyticsStatus').textContent = events.length ? t('analyticsEventCount', events.length) : t('noEventsForPeriod');
+    }
     $('#analyticsStatus').textContent = t('loadingAnalytics');
     try {
       if (!ANALYTICS_API_URL || ANALYTICS_API_URL.startsWith('PASTE_')) throw new Error(t('analyticsEndpointNotSet'));
@@ -184,11 +207,12 @@
       if (!response.ok || result.error) throw new Error(result.error || t('analyticsLoadFailed'));
       if (token !== loadToken) return;
       events = Array.isArray(result.events) ? result.events : [];
+      try { localStorage.setItem(ANALYTICS_CACHE_KEY, JSON.stringify({ rangeKey, events })); } catch (_) {}
       renderVisitors();
       $('#analyticsStatus').textContent = events.length ? t('analyticsEventCount', events.length) : t('noEventsForPeriod');
     } catch (error) {
       if (token !== loadToken) return;
-      events = [];
+      if (!hasCachedRange) events = [];
       renderVisitors();
       $('#analyticsStatus').textContent = `${t('analyticsLoadFailed')} ${error.message}`;
     }
@@ -213,5 +237,6 @@
   $('#analyticsMonth').value = today.slice(0,7);
   $('#analyticsYear').value = today.slice(0,4);
   showDateControls();
+  updateProductClickBadges();
   loadProductClickCounts();
 })();
