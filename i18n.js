@@ -31,6 +31,8 @@
   Object.assign(text.en,{socialUsernameLabel:'Username',socialUsernamePlaceholder:'@username'});
   Object.assign(text.id,{socialLinkLabel:'Tautan'});
   Object.assign(text.en,{socialLinkLabel:'Link'});
+  Object.assign(text.id,{socialTrafficTitle:'Pengunjung berdasarkan sosial media',socialTrafficHint:'Sumber kunjungan dikenali dari referer.',socialTrafficOthers:'Lainnya',deviceTrafficTitle:'Pengunjung berdasarkan device',deviceTrafficHint:'Jenis device dikenali dari platform browser.',deviceTrafficOthers:'Lainnya'});
+  Object.assign(text.en,{socialTrafficTitle:'Visitors by social media',socialTrafficHint:'Visit sources are identified from the referrer.',socialTrafficOthers:'Others',deviceTrafficTitle:'Visitors by device',deviceTrafficHint:'Device type is identified from the browser platform.',deviceTrafficOthers:'Others'});
   let language = localStorage.getItem('fieldnoteLanguage') || 'id';
   const t = (key, ...args) => { const value = text[language][key] ?? text.id[key] ?? key; return typeof value === 'function' ? value(...args) : value; };
   function setThemeIcon(element, dark) {
