@@ -182,6 +182,16 @@ body.dark-mode .filter-radio:has(input:checked){background:#332d41;border-color:
 body.dark-mode .filter-close{background:#302d35;color:#e6e1e9}
 body.dark-mode .filter-reset{border-color:#938f99;color:#e6e1e9}
 @media(max-width:600px){.toolbar{align-items:flex-start;gap:10px;flex-direction:column}.catalog-controls{width:100%;gap:8px}.catalog-controls .search{width:auto;min-width:0;flex:1}.filter-button{padding:0 13px;font-size:13px}.filter-dialog{padding:20px}.radio-options{grid-template-columns:1fr}.toolbar-right{width:100%;justify-content:space-between}}
+.filter-dialog{max-height:min(82dvh,700px);padding:22px;scrollbar-gutter:stable}
+.filter-dialog-header{position:sticky;top:-22px;z-index:1;margin:-22px -22px 16px;padding:20px 22px 14px;background:#fffbff;border-bottom:1px solid #e8e2ec}
+.filter-dialog fieldset{margin:0 0 14px;padding:12px}
+.radio-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.filter-radio{min-width:0;min-height:40px;margin:0;padding:8px 10px;line-height:1.35}
+.filter-radio span{min-width:0;overflow-wrap:anywhere}
+.filter-dialog-actions{position:sticky;bottom:-22px;margin:8px -22px -22px;padding:14px 22px 18px;background:#fffbff;border-top:1px solid #e8e2ec}
+body.dark-mode .filter-dialog-header,body.dark-mode .filter-dialog-actions{background:#211f26;border-color:#49454f}
+@media(max-width:600px){.filter-dialog{padding:18px}.filter-dialog-header{top:-18px;margin:-18px -18px 14px;padding:17px 18px 13px}.filter-dialog-actions{bottom:-18px;margin:8px -18px -18px;padding:12px 18px 15px}.radio-options{grid-template-columns:repeat(2,minmax(0,1fr))}.filter-radio{font-size:12px;padding:8px}}
+@media(max-width:380px){.radio-options{grid-template-columns:1fr}}
 @media(max-width:650px){#themeToggle{display:grid;place-items:center;width:34px;height:32px;padding:0;border-radius:999px}#themeToggle:before{content:none!important}#themeToggle .theme-label{display:none}}
 @media(max-width:650px){.page-heading{align-items:center;gap:10px}.page-heading>.button{display:inline-flex;flex:0 0 auto;min-height:36px;padding:0 14px;font-size:12px}.page-heading h1{font-size:28px}}
 .add-product-button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:0 20px;border-radius:999px;font:500 14px Roboto,Arial,sans-serif;letter-spacing:.1px;box-shadow:0 2px 6px #6750a426}
@@ -299,6 +309,31 @@ body.dark-mode .visitor-activity li,body.dark-mode .top-products-list li{border-
 body.dark-mode .top-products-list li strong{background:#332d41;color:#eaddff}
 body.dark-mode .analytics-empty{color:#c9c5d0}
 @media(max-width:650px){.analytics-filters{align-items:stretch;flex-direction:column}.analytics-date-controls{display:grid;grid-template-columns:1fr 1fr}.analytics-date-controls label{min-width:0}.visitor-identity{grid-template-columns:1fr}.visitor-row{grid-template-columns:1fr 18px}.visitor-row-meta{grid-column:1}.visitor-row-arrow{grid-column:2;grid-row:1/3}.analytics-panel{padding:16px}.analytics-visitor-card{padding:18px}}
+.social-traffic-panel{padding:20px 22px}
+.social-traffic-panel .analytics-panel-heading{margin-bottom:14px}
+.social-traffic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.social-traffic-card{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:10px;min-width:0;min-height:68px;padding:10px 12px;border:1px solid #e8e2ec;border-radius:14px;background:#fff;transition:border-color .18s,background .18s,transform .18s}
+.social-traffic-card.is-active{border-color:#d8c9f2;background:#faf7ff}
+.social-traffic-icon{display:grid;width:42px;height:42px;place-items:center;border-radius:12px}
+.social-traffic-icon svg{width:23px;height:23px;fill:currentColor}
+.instagram-icon svg,.threads-icon svg,.others-icon svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ios-icon svg,.android-icon svg,.device-others-icon svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.instagram-icon .icon-fill{fill:currentColor;stroke:none}
+.facebook-icon{background:#e8f0ff;color:#1877f2}.instagram-icon{background:#fce8f1;color:#c13584}.tiktok-icon{background:#e9e9eb;color:#111}.youtube-icon{background:#ffebeb;color:#f00}.threads-icon{background:#eee;color:#111}.others-icon{background:#edf1eb;color:#55715d}
+.ios-icon{background:#e9e9eb;color:#333}.android-icon{background:#e8f5e9;color:#3ddc84}.windows-icon{background:#e5f3fc;color:#0078d4}.device-others-icon{background:#edf1eb;color:#55715d}
+.osx-icon{background:#e9e9eb;color:#111}
+.social-traffic-name{overflow:hidden;color:#49454f;font:500 12px Roboto,Arial,sans-serif;text-overflow:ellipsis;white-space:nowrap}
+.social-traffic-count{color:#1c1b1f;font:700 18px/1 Roboto,Arial,sans-serif;font-variant-numeric:tabular-nums}
+body.dark-mode .social-traffic-card{background:#1c1b1f;border-color:#49454f}
+body.dark-mode .social-traffic-card.is-active{background:#292430;border-color:#5f4e78}
+body.dark-mode .social-traffic-name{color:#e6e1e9}
+body.dark-mode .social-traffic-count{color:#eaddff}
+body.dark-mode .tiktok-icon,body.dark-mode .threads-icon{background:#3a3840;color:#fff}
+body.dark-mode .ios-icon,body.dark-mode .windows-icon{background:#302d35;color:#d0bcff}
+body.dark-mode .osx-icon{background:#302d35;color:#fff}
+body.dark-mode .android-icon{background:#203126;color:#7ee787}
+@media(max-width:900px){.social-traffic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.social-traffic-grid{gap:8px}.social-traffic-card{grid-template-columns:36px minmax(0,1fr) auto;gap:7px;min-height:60px;padding:8px}.social-traffic-icon{width:36px;height:36px;border-radius:10px}.social-traffic-icon svg{width:20px;height:20px}.social-traffic-name{font-size:11px}.social-traffic-count{font-size:16px}}
 .product-card .image-wrap{position:relative}
 .product-click-badge{position:absolute;z-index:4;top:50%;left:50%;display:inline-flex;align-items:center;justify-content:center;max-width:calc(100% - 88px);padding:9px 15px;transform:translate(-50%,-50%);border:1px solid #ffffff70;border-radius:999px;background:#211f26d9;color:#fff;font:600 12px/1.2 Roboto,Arial,sans-serif;letter-spacing:.15px;white-space:nowrap;box-shadow:0 5px 18px #17131d40;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);pointer-events:none}
 body.dark-mode .product-click-badge{border-color:#ffffff40;background:#1c1b1fdc;color:#f4efff}
