@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4f0">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
+  <title>Creator studio · Fieldnote</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="company-brand-pending">
+  <header class="topbar">
+    <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar" aria-controls="sidebar" aria-expanded="true"><span></span><span></span><span></span></button>
+    <a class="brand" href="index.html"><span class="brand-mark">f.</span><span><span id="headerSectionTitle"></span><small>AFFILIATOR DASHBOARD</small></span></a>
+    <div class="top-actions"><div class="locale-controls" aria-label="Language and theme"><div class="language-switch"><button type="button" data-lang="en">EN</button><button type="button" data-lang="id" class="active">ID</button></div><button type="button" class="theme-toggle" id="themeToggle"><span class="theme-icon" aria-hidden="true"></span><span class="theme-label">Mode gelap</span></button></div><span class="connection"><i></i><span id="connectionText">Tidak terhubung</span></span></div>
+  </header>
+  <button type="button" class="sidebar-backdrop" id="sidebarBackdrop" aria-label="Close sidebar" hidden></button>
+  <main class="workspace">
+    <aside class="sidebar" id="sidebar">
+      <p class="eyebrow" data-i18n="workspace">RUANG KERJA</p>
+      <a class="nav-item active" href="#products" data-view-link="products"><span>&#9635;</span><span data-i18n="products">Produk</span><b id="navCount">0</b></a>
+      <a class="nav-item" href="#analytics" data-view-link="analytics"><span>&#9638;</span><span data-i18n="analytics">Analitik</span></a>
+      <a class="nav-item" href="#settings" data-view-link="settings"><span>&#9881;</span><span data-i18n="settings">Pengaturan</span></a>
+      <a class="nav-item" href="../customers/index.html" target="_blank"><span>↗</span><span data-i18n="storefront">Halaman pelanggan</span></a>
+    </aside>
+    <div class="view-container">
+    <section class="main-content" id="productsView">
+      <div class="page-heading"><div><p class="eyebrow" data-i18n="yourCatalog">KATALOG PRODUK</p><div class="product-title-row"><h1 data-i18n="products">Produk</h1><span id="resultCount" class="product-count">0 produk</span></div></div><button class="button button-dark add-product-button" id="addProduct"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span data-i18n="addProduct">Tambah produk</span></button></div>
+      <div class="toolbar"><div class="catalog-controls"><label class="search"><span>&#x2315;</span><input id="searchInput" type="search" placeholder="Cari produk" data-i18n-placeholder="searchProducts"></label><button type="button" class="filter-button" id="openFilter" aria-haspopup="dialog" aria-controls="filterDialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6.2 7.1v5.2l-3.6 1.8v-7z"/></svg><span data-i18n="filterButton">Filter</span></button><button type="button" class="filter-button refresh-filter-button" id="refreshButton"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.8-2L20 12M4 12l2.6 5a7 7 0 0 0 11.8-2"/></svg><span data-i18n="refresh">Segarkan</span></button></div></div>
+      <dialog class="filter-dialog" id="filterDialog" aria-labelledby="filterTitle"><div class="filter-dialog-header"><h2 id="filterTitle" data-i18n="filterTitle">Filter produk</h2><button type="button" class="filter-close" id="closeFilter" aria-label="Tutup">&#215;</button></div><fieldset><legend data-i18n="categoryLegend">Kategori</legend><div id="categoryRadioOptions" class="radio-options"></div></fieldset><fieldset><legend data-i18n="statusLegend">Status</legend><div id="statusRadioOptions" class="radio-options"></div></fieldset><div class="filter-dialog-actions"><button type="button" class="filter-reset" id="resetFilter" data-i18n="resetFilter">Atur ulang</button><button type="button" class="filter-done" id="doneFilter" data-i18n="doneFilter">Selesai</button></div></dialog>
+      <div id="notice" class="notice" role="status" hidden></div>
+      <div id="loading" class="loading">Memuat produk…</div>
+      <div id="emptyState" class="empty-state" hidden><div class="empty-art">✳</div><h2 data-i18n="emptyTitle">Katalog Anda dimulai di sini</h2><p data-i18n="emptyDescription">Tambahkan produk untuk dibagikan kepada audiens Anda.</p><button class="button button-dark" id="emptyAdd">＋ Tambah produk pertama</button></div>
+      <div id="productGrid" class="product-grid"></div>
+    </section>
+    <section class="main-content analytics-view" id="analyticsView" hidden>
+      <div class="page-heading"><div><p class="eyebrow" data-i18n="analyticsOverview">ANALITIK PENGUNJUNG</p><h1 data-i18n="analytics">Analitik</h1><p class="subtitle" data-i18n="analyticsSubtitle">Pengunjung dan aktivitas di halaman customer.</p></div></div>
+      <div class="analytics-filters">
+        <label><span data-i18n="analyticsPeriod">Periode</span><select id="analyticsPeriod"><option value="today" data-i18n="today">Hari ini</option><option value="date" data-i18n="specificDate">Tanggal tertentu</option><option value="range" data-i18n="dateRange">Rentang tanggal</option><option value="month" data-i18n="month">Bulan</option><option value="year" data-i18n="year">Tahun</option></select></label>
+        <div class="analytics-date-controls" id="analyticsDateControls">
+          <label data-period-control="date" hidden><span data-i18n="chooseDate">Pilih tanggal</span><input type="date" id="analyticsDate"></label>
+          <label data-period-control="range" hidden><span data-i18n="startDate">Tanggal awal</span><input type="date" id="analyticsStartDate"></label>
+          <label data-period-control="range" hidden><span data-i18n="endDate">Tanggal akhir</span><input type="date" id="analyticsEndDate"></label>
+          <label data-period-control="month" hidden><span data-i18n="chooseMonth">Pilih bulan dan tahun</span><input type="month" id="analyticsMonth"></label>
+          <label data-period-control="year" hidden><span data-i18n="chooseYear">Pilih tahun</span><input type="number" id="analyticsYear" min="2000" max="2100" step="1"></label>
+        </div>
+      </div>
+      <p id="analyticsStatus" class="analytics-status" role="status" aria-live="polite"></p>
+      <button type="button" id="visitorCountCard" class="analytics-visitor-card" aria-expanded="false" aria-controls="visitorListPanel"><span data-i18n="visitorCount">Jumlah pengunjung</span><strong id="visitorCount">0</strong><span class="analytics-card-hint" data-i18n="clickToViewVisitors">Klik untuk melihat pengunjung</span></button>
+      <section class="analytics-panel" id="visitorListPanel" hidden><div class="analytics-panel-heading"><div><h2 data-i18n="visitorList">Daftar pengunjung</h2><p data-i18n="visitorListHint">Pilih ID untuk melihat detail dan aktivitas.</p></div></div><div id="visitorList" class="visitor-list"></div></section>
+      <section class="analytics-panel visitor-detail-panel" id="visitorDetailPanel" hidden><div class="analytics-panel-heading"><div><h2 id="visitorDetailTitle"></h2><p data-i18n="visitorDetails">Identitas dan aktivitas pengunjung</p></div><button type="button" class="analytics-close-button" id="closeVisitorDetails" data-i18n="closeDetails">Tutup detail</button></div><div id="visitorIdentity" class="visitor-identity"></div><h3 data-i18n="visitorActivity">Aktivitas</h3><ol id="visitorActivity" class="visitor-activity"></ol></section>
+      <section class="analytics-panel top-products-panel"><div class="analytics-panel-heading"><div><h2 data-i18n="topProducts">Top 7 produk</h2><p data-i18n="topProductsHint">Produk dengan klik terbanyak pada periode ini.</p></div></div><ol id="topProducts" class="top-products-list"></ol></section>
+    </section>
+    <section class="main-content settings-view" id="settingsView" hidden>
+      <div class="page-heading"><div><p class="eyebrow" data-i18n="settingsEyebrow">PREFERENSI</p><h1 data-i18n="settings">Pengaturan</h1><p class="subtitle" data-i18n="settingsSubtitle">Atur bahasa dan tampilan ruang kerja.</p></div></div>
+      <div class="settings-grid">
+        <article class="settings-card simple-setting-card"><h2 data-i18n="languageSetting">Bahasa</h2><div class="language-switch settings-language-switch" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="id" class="active">ID</button></div></article>
+        <article class="settings-card simple-setting-card"><h2 data-i18n="themeSetting">Tema</h2><button type="button" class="theme-toggle settings-theme-toggle" id="settingsThemeToggle"><span class="theme-icon" aria-hidden="true"></span><span id="settingsThemeLabel">Mode gelap</span></button></article>
+        <article class="settings-card company-settings-card">
+          <div class="company-settings-copy"><h2 data-i18n="companySetting">Identitas perusahaan</h2><p data-i18n="companySettingDescription">Atur nama dan logo yang tampil di halaman pelanggan.</p></div>
+          <label class="company-name-field"><span data-i18n="companyNameLabel">Nama perusahaan</span><input id="companyNameInput" type="text" maxlength="120" placeholder="Nama perusahaan" data-i18n-placeholder="companyNamePlaceholder"></label>
+          <label class="company-address-field"><span data-i18n="companyAddressLabel">Alamat (opsional)</span><input id="companyAddressInput" type="text" maxlength="300" placeholder="Alamat perusahaan" data-i18n-placeholder="companyAddressPlaceholder"></label>
+          <label class="company-logo-field"><span data-i18n="companyLogoLabel">Unggah logo baru (opsional)</span><input id="companyLogoFile" type="file" accept="image/jpeg,image/png,image/gif,image/webp"><small data-i18n="companyLogoHint">JPG, PNG, GIF, atau WebP · maksimal 8 MB</small></label>
+          <input type="hidden" id="companyLogoUrl">
+          <div class="company-logo-preview" id="companyLogoPreview" hidden></div>
+          <label class="company-website-field"><span data-i18n="companyWebsiteLabel">Company Website</span><input id="companyWebsite" type="url" placeholder="https://example.com" data-i18n-placeholder="companyWebsitePlaceholder"></label>
+          <div class="company-social-fields">
+            <article class="social-setting-card"><h3>Instagram</h3><label><span data-i18n="socialLinkLabel">Tautan</span><input id="instagramUrl" type="url" placeholder="https://instagram.com/..."></label><label><span data-i18n="socialUsernameLabel">Username</span><input id="instagramUsername" type="text" placeholder="@username" data-i18n-placeholder="socialUsernamePlaceholder"></label></article>
+            <article class="social-setting-card"><h3>YouTube</h3><label><span data-i18n="socialLinkLabel">Tautan</span><input id="youtubeUrl" type="url" placeholder="https://youtube.com/..."></label><label><span data-i18n="socialUsernameLabel">Username</span><input id="youtubeUsername" type="text" placeholder="@username" data-i18n-placeholder="socialUsernamePlaceholder"></label></article>
+            <article class="social-setting-card"><h3>Facebook</h3><label><span data-i18n="socialLinkLabel">Tautan</span><input id="facebookUrl" type="url" placeholder="https://facebook.com/..."></label><label><span data-i18n="socialUsernameLabel">Username</span><input id="facebookUsername" type="text" placeholder="@username" data-i18n-placeholder="socialUsernamePlaceholder"></label></article>
+            <article class="social-setting-card"><h3>TikTok</h3><label><span data-i18n="socialLinkLabel">Tautan</span><input id="tiktokUrl" type="url" placeholder="https://tiktok.com/@..."></label><label><span data-i18n="socialUsernameLabel">Username</span><input id="tiktokUsername" type="text" placeholder="@username" data-i18n-placeholder="socialUsernamePlaceholder"></label></article>
+            <article class="social-setting-card"><h3>Threads</h3><label><span data-i18n="socialLinkLabel">Tautan</span><input id="threadsUrl" type="url" placeholder="https://threads.net/@..."></label><label><span data-i18n="socialUsernameLabel">Username</span><input id="threadsUsername" type="text" placeholder="@username" data-i18n-placeholder="socialUsernamePlaceholder"></label></article>
+          </div>
+          <div class="company-settings-actions"><span id="companySettingsStatus" role="status"></span><button type="button" class="button button-dark" id="saveCompanySettings" data-i18n="saveSettings">Simpan pengaturan</button></div>
+        </article>
+        <article class="settings-card category-settings-card">
+          <div class="category-settings-copy"><h2 data-i18n="categoryManagement">Pengaturan kategori</h2><p data-i18n="categoryManagementDescription">Tambah, ubah nama, atau hapus kategori produk.</p></div>
+          <form id="addCategoryForm" class="category-add-form"><label for="newSettingCategory" data-i18n="newCategoryLabel">Kategori baru</label><div><input id="newSettingCategory" type="text" maxlength="60" required placeholder="Nama kategori" data-i18n-placeholder="newCategoryPlaceholder"><button type="submit" class="button button-dark" data-i18n="addCategoryButton">Tambah kategori</button></div></form>
+          <div id="categorySettingsList" class="category-settings-list"></div>
+          <p id="categorySettingsStatus" class="category-settings-status" role="status" aria-live="polite"></p>
+        </article>
+      </div>
+    </section>
+    </div>
+  </main>
+  <dialog id="productDialog">
+    <form id="productForm" method="dialog">
+      <div class="dialog-heading"><div><p class="eyebrow" data-i18n="productDetails">DETAIL PRODUK</p><h2 id="dialogTitle">Tambah produk</h2></div><button type="button" class="close-button" id="closeDialog" aria-label="Tutup">×</button></div>
+      <input type="hidden" id="productId">
+      <select id="category" hidden aria-hidden="true"></select>
+      <label><span data-i18n="productName">Nama produk</span><input id="name" required maxlength="120" placeholder="Contoh: Tas kanvas harian" data-i18n-placeholder="namePlaceholder"></label>
+      <div class="form-row"><label><span data-i18n="priceRupiah">Harga (Rupiah)</span><input id="price" type="text" inputmode="numeric" autocomplete="off" maxlength="18" placeholder="Masukkan angka, contoh: 250000" data-i18n-placeholder="pricePlaceholder"><span class="upload-status" data-i18n="priceHint">Masukkan angka saja; tampilan akan otomatis menjadi format Rupiah.</span></label><fieldset class="product-category-field"><legend data-i18n="category">Kategori</legend><div id="productCategoryOptions" class="product-category-options"></div><label class="new-category-field"><span data-i18n="addAnotherCategory">Tambah kategori baru (opsional)</span><input id="newCategory" type="text" maxlength="60" placeholder="Nama kategori baru" data-i18n-placeholder="newCategoryPlaceholder"></label></fieldset></div>
+      <label class="upload-label"><span data-i18n="productPhoto">Foto produk</span> <span class="label-hint" data-i18n="imageTypesHint">JPG, PNG, GIF atau WebP · maks. 8 MB</span><input id="imageFile" type="file" accept="image/jpeg,image/png,image/gif,image/webp"><span id="uploadStatus" class="upload-status">Pilih foto. Foto akan diunggah ke folder Drive sesuai tanggal.</span></label>
+      <input type="hidden" id="imageUrl"><div id="imagePreview" class="image-preview" hidden></div>
+      <label><span data-i18n="affiliateLink">Tautan produk afiliasi</span><input id="productUrl" type="url" placeholder="https://…" required></label>
+      <label><span data-i18n="shortDescription">Deskripsi singkat</span><textarea id="description" rows="3" maxlength="300" placeholder="Apa yang membuat produk ini menarik?" data-i18n-placeholder="descriptionPlaceholder"></textarea></label>
+      <div class="save-error" id="saveErrorBox" hidden><p id="saveStatus" class="save-status" role="status"></p><button type="button" class="copy-error-button" id="copyErrorButton">Salin pesan error</button></div>
+      <div class="dialog-actions"><button type="button" class="button button-light" id="cancelDialog">Batal</button><button class="button button-dark" id="saveButton">Simpan produk</button></div>
+    </form>
+  </dialog>
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+  <script src="analytics.js"></script>
+</body>
+</html>
+
+
