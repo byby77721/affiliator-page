@@ -1,5 +1,5 @@
 (() => {
-  const ANALYTICS_API_URL = 'https://script.google.com/macros/s/AKfycbynRO2EvpNYIKHZZT62b-dwqkkYVCMW8-UJMb9u7lkEyluSiz4K3zz5-FEfmqiPvMvA/exec';
+  const ANALYTICS_API_URL = 'https://script.google.com/macros/s/AKfycbyEmJFD_WoD3VYgj2quTGRE9HGre2JOy3a7X2eT4G8yqvGNiyVcmjARe2gRTkg7rIPJ/exec';
   const $ = selector => document.querySelector(selector);
   const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   let events = [];
@@ -38,6 +38,26 @@
     const period = $('#analyticsPeriod').value;
     document.querySelectorAll('[data-period-control]').forEach(control => { control.hidden = control.dataset.periodControl !== period; });
   }
+  function socialSource(referrer) {
+    if (!referrer) return 'others';
+    let hostname = '';
+    try { hostname = new URL(referrer).hostname.toLowerCase().replace(/^www\./, ''); } catch (_) { return 'others'; }
+    const isDomain = domain => hostname === domain || hostname.endsWith(`.${domain}`);
+    if (isDomain('facebook.com') || isDomain('fb.com') || isDomain('fb.watch')) return 'facebook';
+    if (isDomain('instagram.com')) return 'instagram';
+    if (isDomain('tiktok.com') || isDomain('tiktokv.com')) return 'tiktok';
+    if (isDomain('youtube.com') || isDomain('youtu.be') || isDomain('youtube-nocookie.com')) return 'youtube';
+    if (isDomain('threads.net')) return 'threads';
+    return 'others';
+  }
+  function deviceSource(platform) {
+    const value = String(platform || '').toLowerCase();
+    if (/ios|iphone|ipad|ipod/.test(value)) return 'ios';
+    if (/android/.test(value)) return 'android';
+    if (/windows/.test(value)) return 'windows';
+    if (/mac|osx|macintosh/.test(value)) return 'osx';
+    return 'others';
+  }
   function visitorGroups() {
     const map = new Map();
     events.forEach(item => {
@@ -45,7 +65,12 @@
       if (!map.has(item.visitorId)) map.set(item.visitorId, []);
       map.get(item.visitorId).push(item);
     });
-    return [...map.entries()].map(([id, activity]) => ({ id, activity: activity.sort((a,b) => Date.parse(a.timestamp)-Date.parse(b.timestamp)), latest: activity[activity.length-1] }))
+    return [...map.entries()].map(([id, activity]) => {
+      activity.sort((a,b) => Date.parse(a.timestamp)-Date.parse(b.timestamp));
+      const firstReferrer = activity.find(item => item.referrer)?.referrer || '';
+      const firstPlatform = activity.find(item => item.platform)?.platform || '';
+      return { id, activity, latest: activity[activity.length-1], source: socialSource(firstReferrer), device: deviceSource(firstPlatform) };
+    })
       .sort((a,b) => Date.parse(b.latest.timestamp)-Date.parse(a.latest.timestamp));
   }
   function eventText(item) {
@@ -100,7 +125,29 @@
     $('#visitorCount').textContent = new Intl.NumberFormat().format(groups.length);
     $('#visitorList').innerHTML = groups.length ? groups.map(visitor => `<button type="button" class="visitor-row" data-visitor-id="${escapeHtml(visitor.id)}"><span class="visitor-id">${escapeHtml(visitor.id)}</span><span class="visitor-row-meta">${escapeHtml(visitor.latest.timezone || t('unknownValue'))} · ${new Date(visitor.latest.timestamp).toLocaleString()}</span><span class="visitor-row-arrow" aria-hidden="true">›</span></button>`).join('') : `<p class="analytics-empty">${t('noVisitors')}</p>`;
     if (selectedVisitor && !groups.some(visitor => visitor.id === selectedVisitor)) closeDetails();
+    renderSocialTraffic(groups);
+    renderDeviceTraffic(groups);
     renderTopProducts();
+  }
+  function renderSocialTraffic(groups) {
+    const counts = { facebook: 0, instagram: 0, tiktok: 0, youtube: 0, threads: 0, others: 0 };
+    groups.forEach(visitor => { counts[visitor.source] = (counts[visitor.source] || 0) + 1; });
+    Object.entries(counts).forEach(([source, count]) => {
+      const card = document.querySelector(`[data-social-source="${source}"]`);
+      const value = document.querySelector(`[data-social-count="${source}"]`);
+      if (card) card.classList.toggle('is-active', count > 0);
+      if (value) value.textContent = new Intl.NumberFormat().format(count);
+    });
+  }
+  function renderDeviceTraffic(groups) {
+    const counts = { ios: 0, android: 0, windows: 0, osx: 0, others: 0 };
+    groups.forEach(visitor => { counts[visitor.device] = (counts[visitor.device] || 0) + 1; });
+    Object.entries(counts).forEach(([device, count]) => {
+      const card = document.querySelector(`[data-device-source="${device}"]`);
+      const value = document.querySelector(`[data-device-count="${device}"]`);
+      if (card) card.classList.toggle('is-active', count > 0);
+      if (value) value.textContent = new Intl.NumberFormat().format(count);
+    });
   }
   function renderTopProducts() {
     const counts = new Map();
